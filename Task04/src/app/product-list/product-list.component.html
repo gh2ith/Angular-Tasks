@@ -1,0 +1,79 @@
+<h2>Products</h2>
+
+<!-- Part 7: Categories -->
+<div class="card mb-4">
+  <div class="card-body">
+    <h3 class="card-title h5">Categories</h3>
+    <ul class="mb-2">
+      <li>All Products</li>
+      <li>Electronics</li>
+      <li>Accessories</li>
+    </ul>
+    @if (selectedCategory === 'All Products') {
+      <p class="mb-0">Showing all products.</p>
+    } @else if (selectedCategory === 'Electronics') {
+      <p class="mb-0">Electronics category selected.</p>
+    } @else if (selectedCategory === 'Accessories') {
+      <p class="mb-0">Accessories category selected.</p>
+    }
+  </div>
+</div>
+
+<!-- Part 2: @for, Part 5: ngClass, Part 6: ngStyle -->
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+  @for (product of products; track product.id) {
+    <div class="col">
+      <div class="card h-100 border-0" [ngClass]="{
+        'discount-card': product.discount > 0,
+        'available-card': product.isAvailable,
+        'unavailable-card': !product.isAvailable,
+        'premium-card': product.price > 500
+      }" [ngStyle]="{ 'opacity': product.isAvailable ? 1 : 0.5 }">
+        <img class="card-img-top p-3" [src]="product.image" [alt]="product.name">
+        <div class="card-body">
+          <h3 class="card-title h5">{{ product.name }}</h3>
+          <p class="card-text">{{ product.category }}</p>
+          <p class="card-text" [ngStyle]="{
+            'color': product.discount > 0 ? 'red' : 'black',
+            'font-size': product.price > 500 ? '24px' : '16px'
+          }">{{ product.price }} JD</p>
+
+          <!-- Part 3: @if / @else -->
+          @if (product.isAvailable) {
+            <p class="card-text">Available</p>
+          } @else {
+            <p class="card-text">Out of Stock</p>
+          }
+
+          @if (product.discount > 0) {
+            <p class="card-text">Special Offer</p>
+          } @else {
+            <p class="card-text">No Discount</p>
+          }
+
+          @if (product.price > 500) {
+            <p class="card-text">Premium Product</p>
+          }
+
+          @if (product.isAvailable) {
+            <button class="btn btn-primary w-100">Buy Now</button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- Part 4: @switch -->
+<div class="card mt-4">
+  <div class="card-body">
+    <h3 class="card-title h5">Order Status: {{ orderStatus }}</h3>
+    @switch (orderStatus) {
+      @case ('Pending') { <p class="mb-0">Your order is waiting for confirmation.</p> }
+      @case ('Processing') { <p class="mb-0">Your order is being prepared.</p> }
+      @case ('Shipped') { <p class="mb-0">Your order has been shipped.</p> }
+      @case ('Delivered') { <p class="mb-0">Your order has been delivered.</p> }
+      @default { <p class="mb-0">Unknown Order Status.</p> }
+    }
+  </div>
+</div>
