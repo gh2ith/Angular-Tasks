@@ -1,0 +1,4 @@
+.discount-card { background-color: #fff3cd; }
+.available-card { color: green; }
+.unavailable-card { color: gray; }
+.premium-card { font-weight: bold; }

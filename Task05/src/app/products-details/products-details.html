@@ -1,0 +1,18 @@
+@if (product) {
+  <div class="card mx-auto" style="max-width: 500px;">
+    <img class="card-img-top p-3" [src]="product.image" [alt]="product.name">
+    <div class="card-body">
+      <h3 class="card-title">{{ product.name }}</h3>
+      <p class="mb-1"><b>Price:</b> {{ product.price }} JD</p>
+      <p class="mb-1"><b>Category:</b> {{ product.category }}</p>
+      <p class="mb-1"><b>Status:</b> {{ product.isAvailable ? 'Available' : 'Out of Stock' }}</p>
+      <p><b>Discount:</b> {{ product.discount > 0 ? product.discount + '%' : 'No discount' }}</p>
+      <a routerLink="/products" class="btn btn-secondary">Back to Products</a>
+    </div>
+  </div>
+} @else {
+  <div class="text-center">
+    <h3>Product not found</h3>
+    <a routerLink="/products" class="btn btn-secondary mt-2">Back to Products</a>
+  </div>
+}

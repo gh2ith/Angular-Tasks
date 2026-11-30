@@ -1,0 +1,29 @@
+<h2 class="mb-4">Products</h2>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+  @for (product of products; track product.id) {
+    <div class="col">
+      <div class="card h-100" [ngClass]="{ 'discount-card': product.discount > 0 }"
+           [ngStyle]="{ 'opacity': product.isAvailable ? 1 : 0.6 }">
+        <img class="card-img-top p-3" [src]="product.image" [alt]="product.name">
+        <div class="card-body">
+          <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text mb-1">{{ product.category }}</p>
+          <p class="card-text mb-1 fw-bold">{{ product.price }} JD</p>
+
+          @if (product.isAvailable) {
+            <p class="card-text mb-1 text-success">Available</p>
+          } @else {
+            <p class="card-text mb-1 text-secondary">Out of Stock</p>
+          }
+
+          @if (product.discount > 0) {
+            <p class="card-text text-danger">{{ product.discount }}% off</p>
+          }
+
+          <a [routerLink]="['/products', product.id]" class="btn btn-primary w-100">View Details</a>
+        </div>
+      </div>
+    </div>
+  }
+</div>
