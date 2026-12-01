@@ -1,0 +1,36 @@
+<div class="text-center py-5 bg-light rounded">
+  <h1>Welcome to ElectroShop</h1>
+  <p class="lead">We sell laptops, phones and accessories at good prices.</p>
+</div>
+
+<div class="bg-dark text-light text-center rounded p-3 mt-4">
+  <h5 class="mb-2">ELECTROSHOP OVERVIEW</h5>
+  <p class="mb-0 fs-5">
+    <b>{{ totalProducts }}</b> Total Products &nbsp;|&nbsp; <b>{{ availableProducts }}</b> Available Products
+  </p>
+</div>
+
+<div class="alert alert-warning text-center mt-4">
+  <h4>Special Offer</h4>
+  <p class="mb-0">Get up to 20% off on selected products this week!</p>
+</div>
+
+<div class="text-center mt-4">
+<button class="btn btn-primary btn-lg" routerLink="/products">Shop Now</button>
+<button class="btn btn-secondary btn-lg ms-2" routerLink="/categories">Browse Categories</button>
+</div>
+
+<h3 class="mt-5 mb-3">Featured Products</h3>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  @for (product of featuredProducts; track product.id) {
+    <div class="col">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text fw-bold">{{ product.price }} JD</p>
+          <a [routerLink]="['/products', product.id]" class="btn btn-primary">View Details</a>
+        </div>
+      </div>
+    </div>
+  }
+</div>
