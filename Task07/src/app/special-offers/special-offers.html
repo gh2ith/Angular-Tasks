@@ -1,0 +1,22 @@
+<h2 class="mb-4">Special Offers</h2>
+
+@if (offers.length === 0) {
+  <p class="text-muted">No special offers right now.</p>
+} @else {
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+    @for (product of offers | slice:0:6; track product.id) {
+      <div class="col">
+        <div class="card h-100 text-center discount-card">
+          <img class="card-img-top p-3" [src]="product.image" [alt]="product.name">
+          <div class="card-body">
+            <span class="badge bg-danger mb-2">{{ product.discount / 100 | percent }} OFF</span>
+            <h5 class="card-title">{{ product.name }}</h5>
+            <p class="card-text mb-1 text-muted"><del>{{ product.price | currency:'JOD':'code':'1.2-2' }}</del></p>
+            <p class="card-text fw-bold text-success">{{ getFinalPrice(product) | currency:'JOD':'code':'1.2-2' }}</p>
+            <a [routerLink]="['/products', product.id]" class="btn btn-primary">View Details</a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}

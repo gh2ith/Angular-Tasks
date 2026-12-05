@@ -1,0 +1,41 @@
+<div class="text-center py-5 bg-light rounded">
+  <h1>{{ 'welcome to electroshop' | titlecase }}</h1>
+  <p class="lead">We sell laptops, phones and accessories at good prices.</p>
+</div>
+
+<div class="bg-dark text-light text-center rounded p-3 mt-4">
+  <h5 class="mb-2">ELECTROSHOP OVERVIEW</h5>
+  <p class="mb-0 fs-5">
+    <b>{{ totalProducts }}</b> Total Products &nbsp;|&nbsp;
+    <b>{{ availableProducts }}</b> Available Products &nbsp;|&nbsp;
+    <b>{{ discountedProducts }}</b> Discounted Products
+  </p>
+</div>
+
+<div class="alert alert-warning text-center mt-4">
+  <h4>Special Offer</h4>
+  <p class="mb-2">Get up to 30% off on selected products this week!</p>
+  <a routerLink="/special-offers" class="btn btn-warning">See Special Offers</a>
+</div>
+
+<div class="text-center mt-4">
+<button class="btn btn-primary btn-lg" routerLink="/products">Shop Now</button>
+<button class="btn btn-secondary btn-lg ms-2" routerLink="/categories">Browse Categories</button>
+</div>
+
+<h3 class="mt-5 mb-3">Featured Products</h3>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+  @for (product of products | slice:0:4; track product.id) {
+    <div class="col">
+      <div class="card h-100 text-center">
+        <img class="card-img-top p-3" [src]="product.image" [alt]="product.name">
+        <div class="card-body">
+          <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text fw-bold mb-1">{{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
+          <p class="card-text text-danger">Discount: {{ product.discount / 100 | percent }}</p>
+          <a [routerLink]="['/products', product.id]" class="btn btn-primary">View Details</a>
+        </div>
+      </div>
+    </div>
+  }
+</div>

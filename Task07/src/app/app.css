@@ -1,0 +1,16 @@
+.nav-link {
+  margin-left: 10px;
+}
+
+.nav-link.active {
+  color: #ffc107 !important;
+  border-bottom: 2px solid #ffc107;
+}
+
+.nav-link:hover {
+  color: #ffc107 !important;
+}
+
+footer {
+  margin-top: 40px;
+}

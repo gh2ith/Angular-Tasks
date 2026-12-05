@@ -1,0 +1,28 @@
+@if (product) {
+  <div class="card mx-auto" style="max-width: 500px;">
+    <img class="card-img-top p-3" [src]="product.image" [alt]="product.name">
+    <div class="card-body">
+      <h3 class="card-title">{{ product.name | titlecase }}</h3>
+      <p>{{ product.description | slice:0:100 }}</p>
+      <p class="mb-1"><b>Category:</b> {{ product.category | titlecase }}</p>
+      <p class="mb-1"><b>Original Price:</b> {{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
+      <p class="mb-1"><b>Discount:</b> {{ product.discount / 100 | percent }}</p>
+      <p class="mb-1"><b>You save:</b> {{ product.price - finalPrice | number:'1.2-2' }} JOD</p>
+      <p class="mb-1 fs-5 text-success"><b>Final Price:</b> {{ finalPrice | currency:'JOD':'code':'1.2-2' }}</p>
+      <p>
+        <b>Status:</b>
+        @if (product.isAvailable) {
+          <span class="text-success">Available</span>
+        } @else {
+          <span class="text-secondary">Out of Stock</span>
+        }
+      </p>
+      <a routerLink="/products" class="btn btn-secondary">Back to Products</a>
+    </div>
+  </div>
+} @else {
+  <div class="text-center">
+    <h3>Product not found</h3>
+    <a routerLink="/products" class="btn btn-secondary mt-2">Back to Products</a>
+  </div>
+}
