@@ -1,0 +1,17 @@
+<h2 class="mb-4">Categories</h2>
+
+@if (loading()) {
+  <p>Loading categories...</p>
+} @else {
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+    @for (category of categories(); track category) {
+      <div class="col">
+        <a [routerLink]="['/categories', category]" class="card h-100 text-decoration-none text-dark">
+          <div class="card-body text-center">
+            <h5 class="card-title">{{ category | titlecase }}</h5>
+          </div>
+        </a>
+      </div>
+    }
+  </div>
+}

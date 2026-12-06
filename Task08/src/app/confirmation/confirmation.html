@@ -1,0 +1,26 @@
+<div class="text-center">
+  @if (order) {
+    <div class="alert alert-success">
+      <h2>Order Confirmed!</h2>
+      <p>Thank you for your purchase.</p>
+    </div>
+    <div class="card mx-auto" style="max-width: 500px;">
+      <div class="card-body text-start">
+        <p><b>Order ID:</b> {{ order.id }}</p>
+        <p><b>Customer:</b> {{ order.name }}</p>
+        <p><b>Delivery Address:</b> {{ order.address }}</p>
+        <hr>
+        <h5>Ordered Products:</h5>
+        @for (item of order.items; track item.product.id) {
+          <p class="mb-1">{{ item.product.title }} x{{ item.quantity }}</p>
+        }
+        <hr>
+        <h5>Total: ${{ order.total }}</h5>
+      </div>
+    </div>
+    <a routerLink="/home" class="btn btn-primary mt-3">Back to Home</a>
+  } @else {
+    <p class="text-muted">No order found.</p>
+    <a routerLink="/home" class="btn btn-primary">Go Home</a>
+  }
+</div>
