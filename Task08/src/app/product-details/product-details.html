@@ -1,24 +1,19 @@
-@if (product) {
-  <div class="card mx-auto" style="max-width: 600px;">
-    <img class="card-img-top p-3" [src]="product.thumbnail" [alt]="product.title" style="max-height:300px;object-fit:contain">
+@if (product$ | async; as p) {
+  <div class="card mx-auto" style="max-width: 600px">
+    <img class="card-img-top p-3" [src]="p.thumbnail" [alt]="p.title">
     <div class="card-body">
-      <h3 class="card-title">{{ product.title }}</h3>
-      <p>{{ product.description }}</p>
-      <p class="mb-1"><b>Brand:</b> {{ product.brand }}</p>
-      <p class="mb-1"><b>Category:</b> {{ product.category | titlecase }}</p>
-      <p class="mb-1"><b>Rating:</b> {{ product.rating }} ⭐</p>
-      <p class="mb-1"><b>Stock:</b> {{ product.stock }} units</p>
-      <p class="mb-1"><b>Original Price:</b> ${{ product.price }}</p>
-      @if (product.discountPercentage > 0) {
-        <p class="mb-1"><b>Discount:</b> {{ product.discountPercentage }}%</p>
-        <p class="mb-1 fs-5 text-success"><b>Final Price:</b> ${{ finalPrice }}</p>
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.description }}</p>
+      <p class="mb-1"><b>Brand:</b> {{ p.brand }} | <b>Category:</b> {{ p.category | titlecase }}</p>
+      <p class="mb-1"><b>Rating:</b> {{ p.rating }} | <b>Stock:</b> {{ p.stock }}</p>
+      <p class="mb-1"><b>Price:</b> ${{ p.price }}</p>
+      @if (p.discountPercentage) {
+        <p class="text-success fs-5"><b>After {{ p.discountPercentage }}% off:</b> ${{ p.price * (1 - p.discountPercentage / 100) | number:'1.2-2' }}</p>
       }
-      <button class="btn btn-success me-2" (click)="addToCart()">Add to Cart</button>
-      <a routerLink="/products" class="btn btn-secondary">Back to Products</a>
+      <button class="btn btn-success me-2" (click)="shop.addToCart(p)">Add to Cart</button>
+      <a routerLink="/products" class="btn btn-secondary">Back</a>
     </div>
   </div>
 } @else {
-  <div class="text-center">
-    <p>Loading product...</p>
-  </div>
+  <p>Loading...</p>
 }

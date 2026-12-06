@@ -1,2 +1,2 @@
-/* Global styles */
-.discount-card { background-color: #fff3cd; }
+.nav-link.active { color: #ffc107 !important; }
+.card-img-top { height: 180px; object-fit: contain; }

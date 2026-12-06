@@ -1,21 +1,7 @@
 import { Component, inject } from '@angular/core';
-import { CartService } from '../services/cart.service';
+import { ShopService } from '../shop.service';
 
-@Component({
-  selector: 'app-cart',
-  standalone: false,
-  styleUrl: './cart.css',
-  templateUrl: './cart.html',
-})
+@Component({ selector: 'app-cart', standalone: false, templateUrl: './cart.html' })
 export class Cart {
-  cartService = inject(CartService);
-
-  updateQuantity(productId: number, event: Event) {
-    const val = +(event.target as HTMLInputElement).value;
-    this.cartService.updateQuantity(productId, val);
-  }
-
-  remove(productId: number) {
-    this.cartService.removeFromCart(productId);
-  }
+  shop = inject(ShopService);
 }

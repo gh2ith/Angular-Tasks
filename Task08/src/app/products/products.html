@@ -1,21 +1,20 @@
-<h2 class="mb-4">{{ categoryName ? (categoryName | titlecase) : 'All Products' }}</h2>
+<h2 class="mb-4">{{ category ? (category | titlecase) : 'All Products' }}</h2>
 
 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-  @for (product of products; track product.id) {
+  @for (p of products$ | async; track p.id) {
     <div class="col">
-      <div class="card h-100" [ngClass]="{ 'discount-card': product.discountPercentage > 10 }">
-        <img class="card-img-top p-3" [src]="product.thumbnail" [alt]="product.title" style="height:180px;object-fit:contain">
+      <div class="card h-100">
+        <img class="card-img-top p-3" [src]="p.thumbnail" [alt]="p.title">
         <div class="card-body">
-          <h5 class="card-title">{{ product.title }}</h5>
-          <p class="card-text mb-1 text-muted">{{ product.category | titlecase }}</p>
-          <p class="card-text mb-1">Brand: {{ product.brand }}</p>
-          <p class="card-text mb-1 fw-bold">${{ product.price }}</p>
-          <p class="card-text mb-1">Rating: {{ product.rating }} ⭐</p>
-          @if (product.discountPercentage > 0) {
-            <p class="card-text text-danger">{{ product.discountPercentage }}% off</p>
+          <h5>{{ p.title }}</h5>
+          <p class="mb-1 text-muted">{{ p.category | titlecase }} | {{ p.brand }}</p>
+          <p class="mb-1 fw-bold">${{ p.price }}</p>
+          <p class="mb-1">Rating: {{ p.rating }}</p>
+          @if (p.discountPercentage) {
+            <p class="text-danger">{{ p.discountPercentage }}% off</p>
           }
-          <a [routerLink]="['/products', product.id]" class="btn btn-primary w-100 mb-1">View Details</a>
-          <button class="btn btn-success w-100" (click)="addToCart(product)">Add to Cart</button>
+          <a [routerLink]="['/products', p.id]" class="btn btn-primary w-100 mb-1">View Details</a>
+          <button class="btn btn-success w-100" (click)="shop.addToCart(p)">Add to Cart</button>
         </div>
       </div>
     </div>

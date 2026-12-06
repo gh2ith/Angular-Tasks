@@ -5,15 +5,10 @@
     <a class="nav-link" routerLink="/products" routerLinkActive="active">Products</a>
     <a class="nav-link" routerLink="/categories" routerLinkActive="active">Categories</a>
     <a class="nav-link" routerLink="/special-offers" routerLinkActive="active">Special Offers</a>
-    <a class="nav-link" routerLink="/cart" routerLinkActive="active">Cart ({{ cartService.getItemCount() }})</a>
+    <a class="nav-link" routerLink="/cart" routerLinkActive="active">Cart ({{ shop.cart.length }})</a>
   </div>
 </nav>
 
 <div class="container my-4">
   <router-outlet />
 </div>
-
-<footer class="bg-dark text-light text-center py-3">
-  <p class="mb-1">ElectroShop - Electronics & Accessories</p>
-  <small>Amman, Jordan | Phone: 0790000000</small>
-</footer>
