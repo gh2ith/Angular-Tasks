@@ -13,30 +13,27 @@ export interface Product {
   brand: string;
   category: string;
   thumbnail: string;
-  images: string[];
 }
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
   private http = inject(HttpClient);
-  private api = 'https://dummyjson.com';
+  private api = 'https://6b15e41e4dc1db2e1e16ff52.mockapi.io/api/v1/products';
 
   getProducts(): Observable<Product[]> {
-    return this.http.get<{ products: Product[] }>(`${this.api}/products?limit=50`).pipe(map(r => r.products));
+    return this.http.get<Product[]>(this.api);
   }
 
   getProductById(id: number): Observable<Product> {
-    return this.http.get<Product>(`${this.api}/products/${id}`);
+    return this.http.get<Product>(`${this.api}/${id}`);
   }
 
   getProductsByCategory(category: string): Observable<Product[]> {
-    return this.http.get<{ products: Product[] }>(`${this.api}/products/category/${category}`).pipe(map(r => r.products));
+    return this.http.get<Product[]>(`${this.api}?category=${category}`);
   }
 
   getCategories(): Observable<string[]> {
-    return this.http.get<{ slug: string; name: string }[]>(`${this.api}/products/categories`).pipe(
-      map(cats => cats.map(c => c.slug))
-    );
+    return this.getProducts().pipe(map(products => [...new Set(products.map(p => p.category))]));
   }
 
   getDiscountedProducts(): Observable<Product[]> {

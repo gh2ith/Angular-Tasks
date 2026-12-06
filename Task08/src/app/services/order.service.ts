@@ -19,9 +19,9 @@ export class OrderService {
 
   placeOrder(order: OrderData): Observable<any> {
     const body = {
-      userId: 1,
-      products: order.items.map(i => ({ id: i.product.id, quantity: i.quantity })),
+      ...order,
+      items: order.items.map(i => ({ id: i.product.id, title: i.product.title, quantity: i.quantity })),
     };
-    return this.http.post('https://dummyjson.com/carts/add', body);
+    return this.http.post('https://6b15e41e4dc1db2e1e16ff52.mockapi.io/api/v1/orders', body);
   }
 }
