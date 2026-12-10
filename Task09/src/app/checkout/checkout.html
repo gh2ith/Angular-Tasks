@@ -1,0 +1,16 @@
+<h2 class="mb-4">Checkout</h2>
+
+<form #f="ngForm" (ngSubmit)="submit()" style="max-width: 500px">
+  <input class="form-control mb-2" name="name" placeholder="Full Name" [(ngModel)]="form.name" required>
+  <input class="form-control mb-2" name="email" type="email" placeholder="Email" [(ngModel)]="form.email" required email>
+  <input class="form-control mb-2" name="phone" placeholder="Phone Number" [(ngModel)]="form.phone" required>
+  <textarea class="form-control mb-3" name="address" placeholder="Delivery Address" [(ngModel)]="form.address" required></textarea>
+
+  <h5>Selected Products</h5>
+  @for (item of shop.cart; track item.id) {
+    <p class="mb-1">{{ item.title }} x {{ item.quantity }}</p>
+  }
+  <h5 class="mt-3">Total: ${{ shop.total() | number:'1.2-2' }}</h5>
+
+  <button class="btn btn-success w-100" [disabled]="f.invalid || !shop.cart.length">Place Order</button>
+</form>

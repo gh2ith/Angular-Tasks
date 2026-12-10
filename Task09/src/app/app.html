@@ -1,0 +1,15 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark px-4">
+  <a class="navbar-brand fw-bold" routerLink="/home">ElectroShop</a>
+  <div class="navbar-nav ms-auto">
+    <a class="nav-link" routerLink="/home" routerLinkActive="active">Home</a>
+    <a class="nav-link" routerLink="/products" routerLinkActive="active">Products</a>
+    <a class="nav-link" routerLink="/categories" routerLinkActive="active">Categories</a>
+    <a class="nav-link" routerLink="/special-offers" routerLinkActive="active">Special Offers</a>
+    <a class="nav-link" routerLink="/product-management" routerLinkActive="active">Product Management</a>
+    <a class="nav-link" routerLink="/cart" routerLinkActive="active">Cart ({{ shop.cart.length }})</a>
+  </div>
+</nav>
+
+<div class="container my-4">
+  <router-outlet />
+</div>

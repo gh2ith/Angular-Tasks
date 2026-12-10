@@ -1,0 +1,18 @@
+<h2 class="mb-4">Special Offers</h2>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+  @for (p of offers$ | async; track p.id) {
+    <div class="col">
+      <div class="card h-100 text-center">
+        <img class="card-img-top p-3" [src]="p.thumbnail" [alt]="p.title">
+        <div class="card-body">
+          <span class="badge bg-danger mb-2">{{ p.discountPercentage }}% OFF</span>
+          <h5>{{ p.title }}</h5>
+          <p class="mb-1 text-muted"><del>${{ p.price }}</del></p>
+          <p class="fw-bold text-success">${{ p.price * (1 - p.discountPercentage / 100) | number:'1.2-2' }}</p>
+          <button class="btn btn-success" (click)="shop.addToCart(p)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

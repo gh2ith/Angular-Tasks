@@ -1,0 +1,91 @@
+<h2 class="mb-4">Product Management</h2>
+
+@if (message()) {
+  <div class="alert" [class.alert-success]="!error()" [class.alert-danger]="error()" role="status">{{ message() }}</div>
+}
+
+@if (selected(); as p) {
+  <h4 class="mb-3">Update Product</h4>
+
+  <form #f="ngForm" (ngSubmit)="update()" style="max-width: 600px">
+    <label class="form-label">Product Name</label>
+    <input class="form-control mb-2" name="title" [(ngModel)]="p.title" required>
+
+    <label class="form-label">Description</label>
+    <textarea class="form-control mb-2" name="description" rows="3" [(ngModel)]="p.description"></textarea>
+
+    <div class="row">
+      <div class="col">
+        <label class="form-label">Price</label>
+        <input class="form-control mb-2" type="number" step="any" min="0" name="price" [(ngModel)]="p.price" required>
+      </div>
+      <div class="col">
+        <label class="form-label">Stock Quantity</label>
+        <input class="form-control mb-2" type="number" min="0" name="stock" [(ngModel)]="p.stock">
+      </div>
+      <div class="col">
+        <label class="form-label">Discount %</label>
+        <input class="form-control mb-2" type="number" step="any" min="0" max="100" name="discountPercentage" [(ngModel)]="p.discountPercentage">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label class="form-label">Brand</label>
+        <input class="form-control mb-2" name="brand" [(ngModel)]="p.brand">
+      </div>
+      <div class="col">
+        <label class="form-label">Category</label>
+        <input class="form-control mb-2" name="category" [(ngModel)]="p.category">
+      </div>
+    </div>
+
+    <label class="form-label">Product Image URL</label>
+    <input class="form-control mb-3" name="thumbnail" [(ngModel)]="p.thumbnail">
+
+    <button class="btn btn-success me-2" [disabled]="f.invalid || loading()">Update Product</button>
+    <button type="button" class="btn btn-secondary" (click)="selected.set(null)" [disabled]="loading()">Cancel</button>
+  </form>
+} @else {
+  @if (loading()) {
+    <p>Loading...</p>
+  }
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>ID</th>
+          <th>Product Name</th>
+          <th>Brand</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Stock Quantity</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of products(); track p.id) {
+          <tr>
+            <td><img [src]="p.thumbnail" [alt]="p.title" width="60"></td>
+            <td>{{ p.id }}</td>
+            <td>{{ p.title }}</td>
+            <td>{{ p.brand || '-' }}</td>
+            <td>{{ p.category | titlecase }}</td>
+            <td>${{ p.price | number:'1.2-2' }}</td>
+            <td>{{ p.stock ?? '-' }}</td>
+            <td class="text-nowrap">
+              <button class="btn btn-sm btn-primary me-1" (click)="edit(p.id)" [disabled]="loading()">Edit Product</button>
+              <button class="btn btn-sm btn-danger" (click)="remove(p)" [disabled]="loading()">Delete Product</button>
+            </td>
+          </tr>
+        } @empty {
+          @if (!loading()) {
+            <tr><td colspan="8">No products found.</td></tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+}
